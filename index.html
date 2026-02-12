@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Card</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffffff 0%, #ffb6d9 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .card-container {
+            perspective: 1000px;
+            width: 300px;
+            height: 400px;
+        }
+
+        .card {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #ffb6c1 0%, #ff69b4 100%);
+            color: #333;
+            transform: rotateY(180deg);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .heart {
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.1);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .tip {
+            position: absolute;
+            bottom: 10px;
+            font-size: 12px;
+            opacity: 0.8;
+            width: 100%;
+            text-align: center;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            font-size: 30px;
+            animation: float 6s ease-in infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), -500px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 25px;
+            background: white;
+            color: #ff1493;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+    <div class="card-container" id="cardContainer">
+        <div class="card" id="card">
+            <!-- Front of card -->
+            <div class="card-front">
+                <div class="heart">❤️</div>
+                <h1>Happy Valentine's Day baby!</h1>
+                <p>Click to see message</p>
+                <button onclick="flipCard()">Flip Card</button>
+                <div class="tip">💡 Click the card to flip it</div>
+            </div>
+
+            <!-- Back of card -->
+            <div class="card-back">
+                <div class="heart">💕</div>
+                <h1>A Special Message</h1>
+                <p>Hi, bb You make ordinary days feel special just by being you. I’m grateful for your smile, your kindness,
+                     and the way you make my heart feel at home.💕 </p>
+                <p>Happy Valentine's Day baby</p>
+                <p style="margin-top: 15px; font-size: 20px;">PS: I love you!</p>
+                <button onclick="flipCard()">Flip Back</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function flipCard() {
+            const card = document.getElementById('card');
+            card.classList.toggle('flipped');
+            createFloatingHearts();
+        }
+
+        function createFloatingHearts() {
+            const heartsCount = 5;
+            for (let i = 0; i < heartsCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-hearts');
+                heart.textContent = '❤️';
+                
+                const startX = Math.random() * window.innerWidth;
+                const startY = window.innerHeight - 50;
+                
+                heart.style.left = startX + 'px';
+                heart.style.top = startY + 'px';
+                
+                const randomX = (Math.random() - 0.5) * 200;
+                heart.style.setProperty('--tx', randomX + 'px');
+                
+                document.body.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 6000);
+            }
+        }
+
+        // Click anywhere on the card to flip
+        document.getElementById('cardContainer').addEventListener('click', flipCard);
+
+        // Create initial floating hearts on page load
+        window.addEventListener('load', () => {
+            createFloatingHearts();
+        });
+    </script>
+</body>
+</html>
